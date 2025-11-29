@@ -1,10 +1,117 @@
-# EcommerceMonorepo
+# 🛍️ Ecommerce Monorepo
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+Modern full-stack ecommerce platform built with **NX Monorepo** architecture.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## 📦 Project Structure
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+```
+ecommerce-monorepo/
+├── apps/
+│   ├── api/               # NestJS Backend API
+│   ├── user-web/          # Next.js User Frontend
+│   └── admin-web/         # React + Vite Admin Dashboard
+├── libs/
+│   └── types/             # Shared TypeScript types
+├── docker-compose.yml     # Infrastructure setup
+└── .env                   # Environment variables
+```
+
+## 🛠️ Tech Stack
+
+### Backend (NestJS)
+
+- **Framework**: NestJS
+- **ORM**: Prisma
+- **Database**: MongoDB
+- **Cache**: Redis
+- **Storage**: MinIO (S3-compatible)
+- **Payment**: Stripe / Sepay
+- **Auth**: JWT
+- **Rate Limiting**: Redis-based throttling
+
+### Frontend User (Next.js)
+
+- **Framework**: Next.js 14+ (App Router)
+- **Styling**: TailwindCSS + shadcn/ui
+- **State Management**: Zustand
+- **Data Fetching**: TanStack Query
+- **Forms**: React Hook Form + Zod
+
+### Frontend Admin (React + Vite)
+
+- **Framework**: React 18 + Vite
+- **Styling**: TailwindCSS + shadcn/ui
+- **State Management**: Redux Toolkit
+- **Data Fetching**: TanStack Query
+- **Tables**: TanStack Table v8
+- **Charts**: Recharts
+- **Forms**: React Hook Form + Zod
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ or 20+
+- npm or yarn
+- Docker & Docker Compose
+
+### 1. Install Dependencies
+
+Already installed ✅
+
+### 2. Setup Environment Variables
+
+`.env` file created in project root with all necessary variables ✅
+
+### 3. Start Infrastructure (MongoDB, Redis, MinIO)
+
+```bash
+docker-compose up -d
+```
+
+**Services:**
+
+- MongoDB: `localhost:27017` (admin/admin123)
+- Redis: `localhost:6379` (password: redis123)
+- MinIO: `localhost:9000` (minioadmin/minioadmin123)
+- MinIO Console: `localhost:9001`
+- Redis Commander: `localhost:8081`
+
+### 4. Initialize Prisma
+
+```bash
+# Generate Prisma Client
+npx prisma generate --schema=apps/api/prisma/schema.prisma
+
+# Push schema to MongoDB
+npx prisma db push --schema=apps/api/prisma/schema.prisma
+```
+
+### 5. Run Applications
+
+#### Backend API
+
+```bash
+npx nx serve api
+```
+
+API runs on: `http://localhost:3333`
+
+#### User Web (Next.js)
+
+```bash
+npx nx serve user-web
+```
+
+User web runs on: `http://localhost:4000`
+
+#### Admin Web (React + Vite)
+
+```bash
+npx nx serve admin-web
+```
+
+Admin web runs on: `http://localhost:4200`
 
 ## Run tasks
 
@@ -29,6 +136,7 @@ These targets are either [inferred automatically](https://nx.dev/concepts/inferr
 While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
 
 To install a new plugin you can use the `nx add` command. Here's an example of adding the React plugin:
+
 ```sh
 npx nx add @nx/react
 ```
@@ -84,12 +192,13 @@ Nx Console is an editor extension that enriches your developer experience. It le
 
 Learn more:
 
-- [Learn more about this workspace setup](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
+- [Learn more about this workspace setup](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 - [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 - [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 - [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 
 And join the Nx community:
+
 - [Discord](https://go.nx.dev/community)
 - [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
 - [Our Youtube channel](https://www.youtube.com/@nxdevtools)
